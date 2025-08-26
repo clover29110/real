@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏃‍♀️ 暢快運動語文闖關樂園 🎯</title>
+    <style>
+        /* 超可愛的 CSS 魔法 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft JhengHei', '微軟正黑體', Arial, sans-serif;
+            background: linear-gradient(135deg, #87CEEB 0%, #98FB98 50%, #FFE4B5 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* 可愛的雲朵背景動畫 */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50px;
+            opacity: 0.7;
+            animation: float 20s infinite linear;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 50px;
+        }
+
+        .cloud1 {
+            width: 80px;
+            height: 40px;
+            top: 20%;
+            left: -100px;
+        }
+
+        .cloud1::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 10px;
+        }
+
+        .cloud1::after {
+            width: 60px;
+            height: 40px;
+            top: -15px;
+            right: 10px;
+        }
+
+        .cloud2 {
+            width: 60px;
+            height: 30px;
+            top: 60%;
+            left: -80px;
+            animation-delay: -10s;
+        }
+
+        .cloud2::before {
+            width: 40px;
+            height: 40px;
+            top: -20px;
+            left: 5px;
+        }
+
+        .cloud2::after {
+            width: 50px;
+            height: 30px;
+            top: -10px;
+            right: 5px;
+        }
+
+        @keyframes float {
+            from { transform: translateX(-100px); }
+            to { transform: translateX(calc(100vw + 100px)); }
+        }
+
+        /* 標題區域 */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4, #45B7D1, #96CEB4);
+            background-size: 400% 400%;
+            animation: gradientShift 3s ease infinite;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: white;
+            font-size: 1.2em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* 狀態面板 */
+        .status-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .status-card {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 3px solid #FFD700;
+        }
+
+        .status-card h3 {
+            color: #FF6B6B;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .status-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* 運動夥伴 */
+        .sport-buddy {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 100px;
+            height: 100px;
+            background: #FFE4B5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            animation: bounce 2s infinite;
+            z-index: 1000;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* 遊戲卡片 */
+        .game-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border: 3px solid #4ECDC4;
+            display: none;
+        }
+
+        .game-card.active {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .game-title {
+            text-align: center;
+            color: #FF6B6B;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* 表單樣式 */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #4ECDC4;
+            border-radius: 10px;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #FF6B6B;
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+        }
+
+        /* 按鈕樣式 */
+        .btn {
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-center {
+            display: block;
+            margin: 20px auto;
+        }
+
+        /* 選項按鈕 */
+        .option-btn {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 15px;
+            background: #F0F8FF;
+            border: 2px solid #87CEEB;
+            border-radius: 15px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .option-btn:hover {
+            background: #E6F3FF;
+            transform: translateX(5px);
+        }
+
+        .option-btn.correct {
+            background: #90EE90;
+            border-color: #32CD32;
+            animation: correct-pulse 0.6s ease;
+        }
+
+        .option-btn.incorrect {
+            background: #FFB6C1;
+            border-color: #FF69B4;
+            animation: incorrect-shake 0.6s ease;
+        }
+
+        @keyframes correct-pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes incorrect-shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* 回饋區域 */
+        .feedback {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 1.3em;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: #90EE90;
+            color: #006400;
+        }
+
+        .feedback.incorrect {
+            background: #FFB6C1;
+            color: #8B0000;
+        }
+
+        /* 進度條 */
+        .progress-bar {
+            background: #E0E0E0;
+            border-radius: 20px;
+            height: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #FF6B6B, #4ECDC4, #45B7D1);
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* 獎章區域 */
+        .medals {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .medal {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            background: #D3D3D3;
+            border: 3px solid #A9A9A9;
+            transition: all 0.5s ease;
+        }
+
+        .medal.earned {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            border-color: #DAA520;
+            animation: medal-glow 2s infinite alternate;
+        }
+
+        @keyframes medal-glow {
+            from { box-shadow: 0 0 10px #FFD700; }
+            to { box-shadow: 0 0 20px #FFA500; }
+        }
+
+        /* 抽獎輪盤 */
+        .lottery-wheel {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 10px solid #FFD700;
+            margin: 20px auto;
+            position: relative;
+            background: conic-gradient(
+                #FF6B6B 0deg 60deg,
+                #4ECDC4 60deg 120deg,
+                #45B7D1 120deg 180deg,
+                #96CEB4 180deg 240deg,
+                #FECA57 240deg 300deg,
+                #FF9FF3 300deg 360deg
+            );
+            cursor: pointer;
+            transition: transform 3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .lottery-pointer {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 30px solid #FFD700;
+        }
+
+        .lottery-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            border: 3px solid #FFD700;
+        }
+
+        /* 文字輸入區域 */
+        .text-input {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #4ECDC4;
+            border-radius: 15px;
+            font-size: 1.1em;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        /* 響應式設計 */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .status-panel {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .sport-buddy {
+                width: 80px;
+                height: 80px;
+                font-size: 2.5em;
+            }
+            
+            .lottery-wheel {
+                width: 250px;
+                height: 250px;
+            }
+        }
+
+        /* 慶祝動畫 */
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #FF6B6B;
+            animation: confetti-fall 3s linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 可愛的雲朵背景 -->
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+
+    <!-- 運動夥伴 -->
+    <div class="sport-buddy" id="sportBuddy" onclick="showEncouragement()">🏃‍♀️</div>
+
+    <div class="container">
+        <!-- 標題區域 -->
+        <div class="header">
+            <h1>🏃‍♀️ 暢快運動語文闖關樂園 🎯</h1>
+            <p>跟著運動夥伴一起練習「溜直排輪」的語文知識吧！</p>
+        </div>
+
+        <!-- 狀態面板 -->
+        <div class="status-panel">
+            <div class="status-card">
+                <h3>🏆 總積分</h3>
+                <div class="status-value" id="totalScore">0</div>
+            </div>
+            <div class="status-card">
+                <h3>🎯 目前關卡</h3>
+                <div class="status-value" id="currentLevel">註冊中</div>
+            </div>
+            <div class="status-card">
+                <h3>⭐ 獲得獎章</h3>
+                <div class="status-value" id="medalCount">0 / 3</div>
+            </div>
+            <div class="status-card">
+                <h3>🎁 抽獎資格</h3>
+                <div class="status-value" id="lotteryStatus">未達成</div>
+            </div>
+        </div>
+
+        <!-- 獎章展示區 -->
+        <div class="medals">
+            <div class="medal" id="medal1" title="語詞配對達人">🏅</div>
+            <div class="medal" id="medal2" title="動感句子大師">🥇</div>
+            <div class="medal" id="medal3" title="創作小詩人">🎖️</div>
+        </div>
+
+        <!-- 進度條 -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+
+        <!-- 註冊卡片 -->
+        <div class="game-card active" id="registrationCard">
+            <h2 class="game-title">🌟 歡迎來到運動樂園！🌟</h2>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 30px; color: #666;">
+                請先告訴我們你的資料，讓運動夥伴認識你！ 😊
+            </p>
+            
+            <div class="form-group">
+                <label for="className">🏫 班級：</label>
+                <select id="className" required>
+                    <option value="">請選擇班級</option>
+                    <option value="四年一班">四年一班</option>
+                    <option value="四年二班">四年二班</option>
+                    <option value="四年三班">四年三班</option>
+                    <option value="四年四班">四年四班</option>
+                    <option value="四年五班">四年五班</option>
+                    <option value="四年六班">四年六班</option>
+                    <option value="四年七班">四年七班</option>
+                    <option value="四年八班">四年八班</option>
+                    <option value="四年九班">四年九班</option>
+                    <option value="四年十班">四年十班</option>
+                    <option value="四年十一班">四年十一班</option>
+                    <option value="四年十二班">四年十二班</option>
+                    <option value="四年十三班">四年十三班</option>
+                    <option value="四年十四班">四年十四班</option>
+                    <option value="四年十五班">四年十五班</option>
+                    <option value="四年十六班">四年十六班</option>
+                    <option value="四年十七班">四年十七班</option>
+                    <option value="四年十八班">四年十八班</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="seatNumber">🪑 座號：</label>
+                <input type="number" id="seatNumber" min="1" max="40" placeholder="請輸入座號" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="studentName">👋 姓名：</label>
+                <input type="text" id="studentName" placeholder="請輸入你的姓名" required>
+            </div>
+            
+            <button class="btn btn-center" onclick="startGame()">🚀 開始運動闖關之旅！</button>
+        </div>
+
+        <!-- 第一關：語詞配對 -->
+        <div class="game-card" id="level1Card">
+            <h2 class="game-title">🎯 第一關：語詞配對達人</h2>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 20px; color: #666;">
+                幫助小朋友配對正確的語詞意思！每答對一題得10分 ⭐
+            </p>
+            
+            <div id="level1Question"></div>
+            <div id="level1Options"></div>
+            <div class="feedback" id="level1Feedback"></div>
+            
+            <button class="btn btn-center" id="level1Next" onclick="nextLevel1Question()" style="display: none;">
+                ➡️ 下一題
+            </button>
+        </div>
+
+        <!-- 第二關：動感句練習 -->
+        <div class="game-card" id="level2Card">
+            <h2 class="game-title">💫 第二關：動感句子大師</h2>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 20px; color: #666;">
+                把句子改寫成更有動感的句子！每題20分 🌟
+            </p>
+            
+            <div id="level2Question"></div>
+            <div id="level2Options"></div>
+            <div class="feedback" id="level2Feedback"></div>
+            
+            <button class="btn btn-center" id="level2Next" onclick="nextLevel2Question()" style="display: none;">
+                ➡️ 下一題
+            </button>
+        </div>
+
+        <!-- 第三關：段落仿作 -->
+        <div class="game-card" id="level3Card">
+            <h2 class="game-title">📝 第三關：創作小詩人</h2>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 20px; color: #666;">
+                仿照「溜直排輪」的寫法，創作你的運動小詩！完成得30分 ✨
+            </p>
+            
+            <div id="level3Content">
+                <div style="background: #F0F8FF; padding: 20px; border-radius: 15px; margin-bottom: 20px;">
+                    <h4 style="color: #FF6B6B; margin-bottom: 15px;">📖 參考範例：</h4>
+                    <p style="line-height: 1.8; color: #333;">
+                        <strong>溜直排輪</strong><br>
+                        滑行在柏油路上<br>
+                        加速、遨遊、跳躍<br>
+                        和風兒賽跑<br><br>
+                        
+                        緩緩轉身<br>
+                        輕輕滑過<br>
+                        每一個美好的午後
+                    </p>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 10px; color: #333; font-weight: bold; font-size: 1.1em;">
+                        🎾 請選擇一種運動，仿作一首小詩：
+                    </label>
+                    <select id="sportChoice" style="width: 100%; padding: 12px; border: 2px solid #4ECDC4; border-radius: 10px; font-size: 1.1em;">
+                        <option value="">請選擇運動項目</option>
+                        <option value="踢足球">⚽ 踢足球</option>
+                        <option value="打籃球">🏀 打籃球</option>
+                        <option value="游泳">🏊‍♀️ 游泳</option>
+                        <option value="跑步">🏃‍♂️ 跑步</option>
+                        <option value="騎腳踏車">🚴‍♀️ 騎腳踏車</option>
+                        <option value="跳繩">🪃 跳繩</option>
+                    </select>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 10px; color: #333; font-weight: bold; font-size: 1.1em;">
+                        ✍️ 你的創作：
+                    </label>
+                    <textarea class="text-input" id="poemContent" placeholder="請在這裡寫下你的小詩...
+                    
+提示：
+- 可以描述運動的動作
+- 可以寫出運動時的感受
+- 可以加入想像的畫面
+- 記得分段喔！"></textarea>
+                </div>
+                
+                <button class="btn btn-center" onclick="submitPoem()">🎨 提交我的創作</button>
+            </div>
+            
+            <div class="feedback" id="level3Feedback"></div>
+        </div>
+
+        <!-- 抽獎卡片 -->
+        <div class="game-card" id="lotteryCard">
+            <h2 class="game-title">🎁 恭喜！抽獎時間到了！</h2>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 30px; color: #666;">
+                你已經完成所有關卡！現在可以轉動幸運輪盤，看看有什麼驚喜！ 🎉
+            </p>
+            
+            <div style="text-align: center;">
+                <div class="lottery-wheel" id="lotteryWheel" onclick="spinWheel()">
+                    <div class="lottery-pointer"></div>
+                    <div class="lottery-center">🎯</div>
+                </div>
+                
+                <p style="margin: 20px 0; font-size: 1.1em; color: #666;">
+                    點擊輪盤開始抽獎！ ✨
+                </p>
+                
+                <div id="lotteryResult" style="margin-top: 20px; font-size: 1.3em; font-weight: bold;"></div>
+            </div>
+        </div>
+
+        <!-- 完成卡片 -->
+        <div class="game-card" id="completionCard">
+            <h2 class="game-title">🎉 恭喜完成所有挑戰！</h2>
+            <div style="text-align: center; font-size: 1.2em; color: #666;">
+                <p style="margin-bottom: 20px;">太棒了！你已經是真正的運動語文大師了！ 🏆</p>
+                <div id="finalStats" style="background: #F0F8FF; padding: 20px; border-radius: 15px; margin: 20px 0;">
+                    <!-- 最終統計 -->
+                </div>
+                <button class="btn btn-center" onclick="restartGame()">🔄 再玩一次</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 慶祝動畫容器 -->
+    <div class="celebration" id="celebration"></div>
+
+    <script>
+        // 遊戲狀態變數 (不使用localStorage!)
+        let gameData = {
+            playerName: '',
+            className: '',
+            seatNumber: '',
+            currentLevel: 0,
+            totalScore: 0,
+            medals: [false, false, false],
+            level1Progress: 0,
+            level2Progress: 0,
+            level3Complete: false,
+            lotteryUsed: false,
+            level1Questions: [
+                {
+                    question: "「滑行」的意思是什麼？ 🛼",
+                    options: ["快速奔跑", "平穩地移動", "跳躍前進", "慢慢走路"],
+                    correct: 1
+                },
+                {
+                    question: "「遨遊」最適合形容什麼？ 🌤️",
+                    options: ["自由自在地移動", "小心翼翼地前進", "快速地逃跑", "靜靜地站著"],
+                    correct: 0
+                },
+                {
+                    question: "「緩緩」是什麼意思？ 🐌",
+                    options: ["很快地", "慢慢地", "突然地", "大聲地"],
+                    correct: 1
+                },
+                {
+                    question: "「轉身」這個動作最像什麼？ 🔄",
+                    options: ["向前跑", "改變方向", "停下來", "向上跳"],
+                    correct: 1
+                },
+                {
+                    question: "「輕輕」形容的是什麼？ 🪶",
+                    options: ["重重的動作", "溫柔的動作", "快速的動作", "大力的動作"],
+                    correct: 1
+                }
+            ],
+            level2Questions: [
+                {
+                    question: "把「小明在公園跑步」改成動感句 🏃‍♂️",
+                    options: [
+                        "小明在公園慢慢地跑步",
+                        "小明飛快地在公園裡奔跑",
+                        "小明在公園走路",
+                        "小明坐在公園裡"
+                    ],
+                    correct: 1
+                },
+                {
+                    question: "把「小華游泳」改成動感句 🏊‍♀️",
+                    options: [
+                        "小華坐在游泳池邊",
+                        "小華慢慢游泳",
+                        "小華像魚兒一樣在水中穿梭",
+                        "小華站在游泳池裡"
+                    ],
+                    correct: 2
+                },
+                {
+                    question: "把「風吹樹葉」改成動感句 🍃",
+                    options: [
+                        "風輕輕吹著樹葉",
+                        "風猛烈地搖擺著樹葉",
+                        "樹葉很綠",
+                        "風很小聲"
+                    ],
+                    correct: 1
+                }
+            ]
+        };
+
+        let currentQuestionIndex = 0;
+        let buddyMessages = [
+            "加油！你做得很好！ 💪",
+            "繼續努力，你一定可以的！ ⭐",
+            "哇！你好棒喔！ 🌟",
+            "運動讓我們更聰明！ 🧠",
+            "堅持下去，勝利就在前方！ 🏆",
+            "你的創意讓我驚艷！ ✨"
+        ];
+
+        // 音效模擬函數
+        function playSound(type) {
+            const audio = new AudioContext();
+            let frequency = type === 'correct' ? 523.25 : 220;
+            let duration = type === 'correct' ? 0.3 : 0.2;
+            
+            const oscillator = audio.createOscillator();
+            const gainNode = audio.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audio.destination);
+            
+            oscillator.frequency.value = frequency;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, audio.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audio.currentTime + duration);
+            
+            oscillator.start(audio.currentTime);
+            oscillator.stop(audio.currentTime + duration);
+        }
+
+        // 開始遊戲
+        function startGame() {
+            const className = document.getElementById('className').value;
+            const seatNumber = document.getElementById('seatNumber').value;
+            const studentName = document.getElementById('studentName').value;
+
+            if (!className || !seatNumber || !studentName) {
+                alert('請填寫完整的資料喔！ 😊');
+                return;
+            }
+
+            gameData.className = className;
+            gameData.seatNumber = seatNumber;
+            gameData.playerName = studentName;
+            gameData.currentLevel = 1;
+
+            updateStatus();
+            showCard('level1Card');
+            startLevel1();
+            
+            playSound('correct');
+            createCelebration(5);
+        }
+
+        // 更新狀態顯示
+        function updateStatus() {
+            document.getElementById('totalScore').textContent = gameData.totalScore;
+            document.getElementById('currentLevel').textContent = 
+                gameData.currentLevel === 0 ? '註冊中' : 
+                gameData.currentLevel === 1 ? '第一關' :
+                gameData.currentLevel === 2 ? '第二關' :
+                gameData.currentLevel === 3 ? '第三關' :
+                gameData.currentLevel === 4 ? '抽獎中' : '完成';
+            
+            const medalCount = gameData.medals.filter(m => m).length;
+            document.getElementById('medalCount').textContent = `${medalCount} / 3`;
+            
+            document.getElementById('lotteryStatus').textContent = 
+                medalCount >= 3 ? (gameData.lotteryUsed ? '已完成' : '可抽獎') : '未達成';
+
+            // 更新獎章顯示
+            gameData.medals.forEach((earned, index) => {
+                const medal = document.getElementById(`medal${index + 1}`);
+                if (earned) {
+                    medal.classList.add('earned');
+                }
+            });
+
+            // 更新進度條
+            const progress = (gameData.currentLevel - 1) * 25 + 
+                (gameData.currentLevel === 1 ? gameData.level1Progress * 5 : 0) +
+                (gameData.currentLevel === 2 ? gameData.level2Progress * 8.33 : 0);
+            document.getElementById('progressFill').style.width = Math.min(progress, 100) + '%';
+        }
+
+        // 顯示指定卡片
+        function showCard(cardId) {
+            const cards = document.querySelectorAll('.game-card');
+            cards.forEach(card => card.classList.remove('active'));
+            document.getElementById(cardId).classList.add('active');
+        }
+
+        // 第一關：語詞配對
+        function startLevel1() {
+            currentQuestionIndex = 0;
+            showLevel1Question();
+        }
+
+        function showLevel1Question() {
+            if (currentQuestionIndex >= gameData.level1Questions.length) {
+                completeLevel1();
+                return;
+            }
+
+            const question = gameData.level1Questions[currentQuestionIndex];
+            
+            document.getElementById('level1Question').innerHTML = `
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <h3 style="color: #FF6B6B; font-size: 1.5em; margin-bottom: 15px;">
+                        第 ${currentQuestionIndex + 1} 題 / ${gameData.level1Questions.length} 題
+                    </h3>
+                    <p style="font-size: 1.3em; color: #333; background: #F0F8FF; padding: 20px; border-radius: 15px;">
+                        ${question.question}
+                    </p>
+                </div>
+            `;
+
+            let optionsHtml = '';
+            question.options.forEach((option, index) => {
+                optionsHtml += `
+                    <button class="option-btn" onclick="selectLevel1Answer(${index})">
+                        ${String.fromCharCode(65 + index)}. ${option}
+                    </button>
+                `;
+            });
+
+            document.getElementById('level1Options').innerHTML = optionsHtml;
+            document.getElementById('level1Feedback').style.display = 'none';
+            document.getElementById('level1Next').style.display = 'none';
+        }
+
+        function selectLevel1Answer(selectedIndex) {
+            const question = gameData.level1Questions[currentQuestionIndex];
+            const isCorrect = selectedIndex === question.correct;
+            
+            // 禁用所有選項
+            const optionBtns = document.querySelectorAll('#level1Options .option-btn');
+            optionBtns.forEach((btn, index) => {
+                btn.disabled = true;
+                if (index === question.correct) {
+                    btn.classList.add('correct');
+                } else if (index === selectedIndex && !isCorrect) {
+                    btn.classList.add('incorrect');
+                }
+            });
+
+            // 顯示回饋
+            const feedback = document.getElementById('level1Feedback');
+            if (isCorrect) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = '🎉 答對了！你好棒！繼續加油！ ⭐';
+                gameData.totalScore += 10;
+                playSound('correct');
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = '😊 沒關係，再接再厲！正確答案已經幫你標出來了！ 💪';
+                playSound('incorrect');
+            }
+            
+            feedback.style.display = 'block';
+            document.getElementById('level1Next').style.display = 'block';
+            
+            gameData.level1Progress++;
+            updateStatus();
+        }
+
+        function nextLevel1Question() {
+            currentQuestionIndex++;
+            showLevel1Question();
+        }
+
+        function completeLevel1() {
+            gameData.medals[0] = true;
+            gameData.currentLevel = 2;
+            updateStatus();
+            
+            setTimeout(() => {
+                showCard('level2Card');
+                startLevel2();
+                createCelebration(10);
+            }, 1000);
+        }
+
+        // 第二關：動感句練習
+        function startLevel2() {
+            currentQuestionIndex = 0;
+            showLevel2Question();
+        }
+
+        function showLevel2Question() {
+            if (currentQuestionIndex >= gameData.level2Questions.length) {
+                completeLevel2();
+                return;
+            }
+
+            const question = gameData.level2Questions[currentQuestionIndex];
+            
+            document.getElementById('level2Question').innerHTML = `
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <h3 style="color: #FF6B6B; font-size: 1.5em; margin-bottom: 15px;">
+                        第 ${currentQuestionIndex + 1} 題 / ${gameData.level2Questions.length} 題
+                    </h3>
+                    <p style="font-size: 1.3em; color: #333; background: #F0F8FF; padding: 20px; border-radius: 15px;">
+                        ${question.question}
+                    </p>
+                </div>
+            `;
+
+            let optionsHtml = '';
+            question.options.forEach((option, index) => {
+                optionsHtml += `
+                    <button class="option-btn" onclick="selectLevel2Answer(${index})">
+                        ${String.fromCharCode(65 + index)}. ${option}
+                    </button>
+                `;
+            });
+
+            document.getElementById('level2Options').innerHTML = optionsHtml;
+            document.getElementById('level2Feedback').style.display = 'none';
+            document.getElementById('level2Next').style.display = 'none';
+        }
+
+        function selectLevel2Answer(selectedIndex) {
+            const question = gameData.level2Questions[currentQuestionIndex];
+            const isCorrect = selectedIndex === question.correct;
+            
+            // 禁用所有選項
+            const optionBtns = document.querySelectorAll('#level2Options .option-btn');
+            optionBtns.forEach((btn, index) => {
+                btn.disabled = true;
+                if (index === question.correct) {
+                    btn.classList.add('correct');
+                } else if (index === selectedIndex && !isCorrect) {
+                    btn.classList.add('incorrect');
+                }
+            });
+
+            // 顯示回饋
+            const feedback = document.getElementById('level2Feedback');
+            if (isCorrect) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = '🌟 太棒了！你的動感句寫得很生動！ ✨';
+                gameData.totalScore += 20;
+                playSound('correct');
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = '😊 試試看讓句子更有動感一點！正確答案已經顯示囉！ 💡';
+                playSound('incorrect');
+            }
+            
+            feedback.style.display = 'block';
+            document.getElementById('level2Next').style.display = 'block';
+            
+            gameData.level2Progress++;
+            updateStatus();
+        }
+
+        function nextLevel2Question() {
+            currentQuestionIndex++;
+            showLevel2Question();
+        }
+
+        function completeLevel2() {
+            gameData.medals[1] = true;
+            gameData.currentLevel = 3;
+            updateStatus();
+            
+            setTimeout(() => {
+                showCard('level3Card');
+                createCelebration(15);
+            }, 1000);
+        }
+
+        // 第三關：段落仿作
+        function submitPoem() {
+            const sportChoice = document.getElementById('sportChoice').value;
+            const poemContent = document.getElementById('poemContent').value.trim();
+
+            if (!sportChoice) {
+                alert('請先選擇一種運動項目喔！ 🎾');
+                return;
+            }
+
+            if (poemContent.length < 20) {
+                alert('詩的內容太短了，請多寫一些喔！ ✍️');
+                return;
+            }
+
+            // 簡單的評分邏輯
+            let score = 30;
+            const hasLineBreaks = poemContent.includes('\n');
+            const hasActionWords = /[跑跳飛游騎滑踢投]/.test(poemContent);
+            const hasFeeling = /[快樂開心興奮自由美好]/.test(poemContent);
+
+            if (hasLineBreaks) score += 5;
+            if (hasActionWords) score += 5;
+            if (hasFeeling) score += 5;
+
+            gameData.totalScore += score;
+            gameData.level3Complete = true;
+            gameData.medals[2] = true;
+            gameData.currentLevel = 4;
+
+            const feedback = document.getElementById('level3Feedback');
+            feedback.className = 'feedback correct';
+            feedback.innerHTML = `
+                🎨 哇！你的「${sportChoice}」小詩寫得真棒！<br>
+                充滿了創意和想像力！獲得 ${score} 分！ ✨<br>
+                <div style="margin-top: 15px; padding: 15px; background: white; border-radius: 10px; text-align: left;">
+                    <strong>你的作品：</strong><br>
+                    <em style="color: #666; white-space: pre-line;">${poemContent}</em>
+                </div>
+            `;
+            feedback.style.display = 'block';
+
+            updateStatus();
+            playSound('correct');
+            createCelebration(20);
+
+            setTimeout(() => {
+                showCard('lotteryCard');
+            }, 3000);
+        }
+
+        // 抽獎系統
+        function spinWheel() {
+            if (gameData.lotteryUsed) return;
+
+            const wheel = document.getElementById('lotteryWheel');
+            const randomRotation = Math.random() * 360 + 720; // 至少轉2圈
+            
+            wheel.style.transform = `rotate(${randomRotation}deg)`;
+            wheel.style.pointerEvents = 'none';
+
+            // 抽獎邏輯 (15%中獎率)
+            const isWinner = Math.random() < 0.15;
+            
+            setTimeout(() => {
+                const resultDiv = document.getElementById('lotteryResult');
+                if (isWinner) {
+                    const prizes = ['🎁 精美文具組', '📚 經典好書', '🏆 榮譽證書', '🌟 小禮品', '🎈 可愛貼紙'];
+                    const prize = prizes[Math.floor(Math.random() * prizes.length)];
+                    resultDiv.innerHTML = `
+                        <div style="color: #FF6B6B; animation: correct-pulse 1s infinite;">
+                            🎉 恭喜中獎！🎉<br>
+                            你獲得了：${prize}
+                        </div>
+                    `;
+                    createCelebration(30);
+                    playSound('correct');
+                } else {
+                    resultDiv.innerHTML = `
+                        <div style="color: #4ECDC4;">
+                            😊 沒關係，參與就是最棒的獎勵！<br>
+                            你的努力學習就是最大的收穫！ ⭐
+                        </div>
+                    `;
+                }
+                
+                gameData.lotteryUsed = true;
+                updateStatus();
+                
+                setTimeout(() => {
+                    showCompletionCard();
+                }, 3000);
+            }, 3000);
+        }
+
+        // 顯示完成畫面
+        function showCompletionCard() {
+            const finalStats = document.getElementById('finalStats');
+            const medalCount = gameData.medals.filter(m => m).length;
+            
+            finalStats.innerHTML = `
+                <h3 style="color: #FF6B6B; margin-bottom: 15px;">🏆 你的最終成績</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; text-align: center;">
+                    <div>
+                        <div style="font-size: 2em;">🎯</div>
+                        <div style="font-weight: bold; color: #333;">總積分</div>
+                        <div style="color: #FF6B6B; font-size: 1.5em;">${gameData.totalScore}</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2em;">🏅</div>
+                        <div style="font-weight: bold; color: #333;">獲得獎章</div>
+                        <div style="color: #FFD700; font-size: 1.5em;">${medalCount} / 3</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2em;">⭐</div>
+                        <div style="font-weight: bold; color: #333;">學習等級</div>
+                        <div style="color: #4ECDC4; font-size: 1.2em;">
+                            ${gameData.totalScore >= 80 ? '語文大師' : 
+                              gameData.totalScore >= 60 ? '優秀學生' : '努力學習'}
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 20px; padding: 15px; background: #FFE4B5; border-radius: 10px;">
+                    <strong>親愛的 ${gameData.playerName}，</strong><br>
+                    你在「溜直排輪」的語文學習中表現優異！<br>
+                    繼續保持對運動和文學的熱愛！ 💖
+                </div>
+            `;
+            
+            showCard('completionCard');
+        }
+
+        // 重新開始遊戲
+        function restartGame() {
+            // 重置遊戲狀態
+            gameData = {
+                playerName: '',
+                className: '',
+                seatNumber: '',
+                currentLevel: 0,
+                totalScore: 0,
+                medals: [false, false, false],
+                level1Progress: 0,
+                level2Progress: 0,
+                level3Complete: false,
+                lotteryUsed: false,
+                level1Questions: gameData.level1Questions, // 保留題目
+                level2Questions: gameData.level2Questions
+            };
+            
+            // 重置UI
+            document.getElementById('className').value = '';
+            document.getElementById('seatNumber').value = '';
+            document.getElementById('studentName').value = '';
+            document.getElementById('sportChoice').value = '';
+            document.getElementById('poemContent').value = '';
+            
+            // 重置獎章
+            document.querySelectorAll('.medal').forEach(medal => {
+                medal.classList.remove('earned');
+            });
+            
+            // 重置輪盤
+            document.getElementById('lotteryWheel').style.transform = 'rotate(0deg)';
+            document.getElementById('lotteryWheel').style.pointerEvents = 'auto';
+            document.getElementById('lotteryResult').innerHTML = '';
+            
+            updateStatus();
+            showCard('registrationCard');
+        }
+
+        // 運動夥伴鼓勵
+        function showEncouragement() {
+            const buddy = document.getElementById('sportBuddy');
+            const message = buddyMessages[Math.floor(Math.random() * buddyMessages.length)];
+            
+            // 創建鼓勵訊息泡泡
+            const bubble = document.createElement('div');
+            bubble.innerHTML = message;
+            bubble.style.cssText = `
+                position: fixed;
+                bottom: 130px;
+                right: 20px;
+                background: white;
+                padding: 10px 15px;
+                border-radius: 15px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                z-index: 1001;
+                max-width: 200px;
+                font-size: 0.9em;
+                color: #333;
+                border: 2px solid #4ECDC4;
+                animation: slideIn 0.5s ease;
+            `;
+            
+            document.body.appendChild(bubble);
+            
+            // 3秒後移除泡泡
+            setTimeout(() => {
+                if (bubble.parentNode) {
+                    bubble.remove();
+                }
+            }, 3000);
+            
+            // 夥伴跳躍動畫
+            buddy.style.animation = 'none';
+            setTimeout(() => {
+                buddy.style.animation = 'bounce 2s infinite';
+            }, 10);
+        }
+
+        // 創建慶祝彩色紙屑
+        function createCelebration(count) {
+            const celebration = document.getElementById('celebration');
+            const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FECA57', '#FF9FF3'];
+            
+            for (let i = 0; i < count; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                celebration.appendChild(confetti);
+                
+                // 3秒後移除
+                setTimeout(() => {
+                    if (confetti.parentNode) {
+                        confetti.remove();
+                    }
+                }, 3000);
+            }
+        }
+
+        // 頁面載入時初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStatus();
+            
+            // 隨機改變運動夥伴
+            const buddyEmojis = ['🏃‍♀️', '🏃‍♂️', '🤸‍♀️', '🤸‍♂️', '🏊‍♀️', '🏊‍♂️'];
+            setInterval(() => {
+                const buddy = document.getElementById('sportBuddy');
+                buddy.textContent = buddyEmojis[Math.floor(Math.random() * buddyEmojis.length)];
+            }, 10000);
+        });
+    </script>
+</body>
+</html>
